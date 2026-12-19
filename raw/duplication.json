@@ -1,1 +1,8 @@
-{"total_lines": 5421, "duplicated_lines": 2762, "duplication_pct": 50.95}
+{
+  "exact_line_duplication_percent": 50.95,
+  "duplicated_extra_lines": 2762,
+  "total_code_lines": 5421,
+  "distinct_repeated_lines": 547,
+  "method": "exact stripped non-comment code lines repeated across files",
+  "note": "Block-level duplication not measured (PMD CPD/SonarQube unavailable)."
+}

@@ -7,7 +7,7 @@ OUT="/home/hab/Documents/json_assignment/charts"
 
 # Chart 1: LOC by release
 releases=["2024-12-24","2025-12-24","2026-12-13"]
-loc=[4839,5179,5421]
+loc=[4815,5155,5397]
 plt.figure(figsize=(6,4))
 plt.bar(releases,loc,color="#4C72B0")
 plt.title("Main source LOC by release")
