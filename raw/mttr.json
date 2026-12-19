@@ -1,10 +1,11 @@
 {
-  "sampled_items": 300,
-  "pure_issues_sampled": 120,
-  "avg_MTTR_hours_issues": 1944.9,
-  "median_MTTR_hours_issues": 460.5,
-  "avg_MTTR_hours_all_closed_items": 937.1,
-  "min_hours": 0.1,
-  "max_hours": 14769.3,
-  "note": "MTTR computed from 120 pure issues (non-PR) among 300 sampled closed items; repo has no bug label."
+  "closed_issues_total": 540,
+  "closed_prs_total": 525,
+  "open_issues": 22,
+  "open_prs": 6,
+  "avg_MTTR_hours_issues": 1897.8,
+  "median_MTTR_hours_issues": 145.8,
+  "avg_MTTR_hours_prs": 465.7,
+  "median_MTTR_hours_prs": 80.6,
+  "note": "MTTR for all 540 closed issues and 525 closed PRs (GitHub API). No bug label; defects proxied by keyword classification."
 }

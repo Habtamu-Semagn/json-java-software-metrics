@@ -1,0 +1,1535 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd-cpd xmlns="https://pmd-code.org/schema/cpd-report"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         pmdVersion="7.17.0"
+         timestamp="2026-12-19T08:48:07.924896347-05:00"
+         version="1.0.0"
+         xsi:schemaLocation="https://pmd-code.org/schema/cpd-report https://pmd.github.io/schema/cpd-report_1_0_0.xsd">
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/CDL.java"
+         totalNumberOfTokens="1302"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/Cookie.java"
+         totalNumberOfTokens="825"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/CookieList.java"
+         totalNumberOfTokens="210"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/HTTP.java"
+         totalNumberOfTokens="481"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/HTTPTokener.java"
+         totalNumberOfTokens="151"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"
+         totalNumberOfTokens="5007"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONException.java"
+         totalNumberOfTokens="65"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONML.java"
+         totalNumberOfTokens="2190"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONMLParserConfiguration.java"
+         totalNumberOfTokens="149"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"
+         totalNumberOfTokens="11131"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONParserConfiguration.java"
+         totalNumberOfTokens="296"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONPointer.java"
+         totalNumberOfTokens="797"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONPointerException.java"
+         totalNumberOfTokens="43"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONPropertyIgnore.java"
+         totalNumberOfTokens="20"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONPropertyName.java"
+         totalNumberOfTokens="24"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONString.java"
+         totalNumberOfTokens="10"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONStringer.java"
+         totalNumberOfTokens="45"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONTokener.java"
+         totalNumberOfTokens="1992"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONWriter.java"
+         totalNumberOfTokens="1083"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/ParserConfiguration.java"
+         totalNumberOfTokens="314"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/Property.java"
+         totalNumberOfTokens="167"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/StringBuilderWriter.java"
+         totalNumberOfTokens="314"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XML.java"
+         totalNumberOfTokens="4237"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XMLParserConfiguration.java"
+         totalNumberOfTokens="837"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XMLTokener.java"
+         totalNumberOfTokens="1640"/>
+   <file path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XMLXsiTypeConverter.java"
+         totalNumberOfTokens="14"/>
+   <duplication lines="12" tokens="108">
+      <file begintoken="18362"
+            column="9"
+            endcolumn="10"
+            endline="2909"
+            endtoken="18469"
+            line="2898"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="29086"
+            column="13"
+            endcolumn="14"
+            endline="617"
+            endtoken="29193"
+            line="606"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XML.java"/>
+      <codefragment><![CDATA[        if(initial == '0' && val.length() > 1) {
+            char at1 = val.charAt(1);
+            if(at1 >= '0' && at1 <= '9') {
+                throw new NumberFormatException("val ["+ val +"] is not a valid number.");
+            }
+        } else if (initial == '-' && val.length() > 2) {
+            char at1 = val.charAt(1);
+            char at2 = val.charAt(2);
+            if(at1 == '0' && at2 >= '0' && at2 <= '9') {
+                throw new NumberFormatException("val ["+ val +"] is not a valid number.");
+            }
+        }
+]]></codefragment>
+   </duplication>
+   <duplication lines="23" tokens="107">
+      <file begintoken="18481"
+            column="61"
+            endcolumn="6"
+            endline="2940"
+            endtoken="18587"
+            line="2918"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="28979"
+            column="39"
+            endcolumn="14"
+            endline="604"
+            endtoken="29085"
+            line="582"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XML.java"/>
+      <codefragment><![CDATA[    private static Number getNumber(String val, char initial) {
+        // Use a BigDecimal all the time so we keep the original
+        // representation. BigDecimal doesn't support -0.0, ensure we
+        // keep that by forcing a decimal.
+        try {
+            BigDecimal bd = new BigDecimal(val);
+            if(initial == '-' && BigDecimal.ZERO.compareTo(bd)==0) {
+                return Double.valueOf(-0.0);
+            }
+            return bd;
+        } catch (NumberFormatException retryAsDouble) {
+            // this is to support "Hex Floats" like this: 0x1.0P-1074
+            try {
+                Double d = Double.valueOf(val);
+                if(d.isNaN() || d.isInfinite()) {
+                    throw new NumberFormatException("val ["+ val +"] is not a valid number.");
+                }
+                return d;
+            } catch (NumberFormatException ignore) {
+                throw new NumberFormatException("val ["+ val +"] is not a valid number.");
+            }
+        }
+    }
+]]></codefragment>
+   </duplication>
+   <duplication lines="24" tokens="91">
+      <file begintoken="12081"
+            column="42"
+            endcolumn="18"
+            endline="719"
+            endtoken="12171"
+            line="696"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="13580"
+            column="41"
+            endcolumn="18"
+            endline="1216"
+            endtoken="13670"
+            line="1195"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[        String string = Double.toString(d);
+        // idx = 0 case is covered by behavior of Double.toString()
+        if (string.indexOf('.') > 0 && string.indexOf('e') < 0
+                && string.indexOf('E') < 0) {
+            while (string.endsWith("0")) {
+                string = string.substring(0, string.length() - 1);
+            }
+            if (string.endsWith(".")) {
+                string = string.substring(0, string.length() - 1);
+            }
+        }
+        return string;
+    }
+
+    /**
+     * Get the value object associated with a key.
+     *
+     * @param key
+     *            A key string.
+     * @return The object associated with the key.
+     * @throws JSONException
+     *             if the key is not found.
+     */
+    public Object get(String key) throws JSONException {
+]]></codefragment>
+   </duplication>
+   <duplication lines="25" tokens="90">
+      <file begintoken="18068"
+            column="102"
+            endcolumn="21"
+            endline="2835"
+            endtoken="18157"
+            line="2811"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="29376"
+            column="100"
+            endcolumn="21"
+            endline="709"
+            endtoken="29465"
+            line="684"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XML.java"/>
+      <codefragment><![CDATA[    public static Object stringToValue(String string, JSONParserConfiguration jsonParserConfiguration) {
+        if ("".equals(string)) {
+            return string;
+        }
+
+        // check JSON key words true/false/null
+        if ("true".equalsIgnoreCase(string)) {
+            return Boolean.TRUE;
+        }
+        if ("false".equalsIgnoreCase(string)) {
+            return Boolean.FALSE;
+        }
+        if ("null".equalsIgnoreCase(string)) {
+            return JSONObject.NULL;
+        }
+
+        /*
+         * If it might be a number, try converting it. If a number cannot be
+         * produced, then the value will just be a string.
+         */
+
+        char initial = string.charAt(0);
+        if ((initial >= '0' && initial <= '9') || initial == '-') {
+            try {
+                if (jsonParserConfiguration == null) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="12" tokens="87">
+      <file begintoken="9740"
+            column="17"
+            endcolumn="14"
+            endline="610"
+            endtoken="9826"
+            line="599"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONML.java"/>
+      <file begintoken="10118"
+            column="17"
+            endcolumn="14"
+            endline="689"
+            endtoken="10204"
+            line="678"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONML.java"/>
+      <codefragment><![CDATA[                if (object != null) {
+                    if (object instanceof String) {
+                        sb.append(XML.escape(object.toString()));
+                    } else if (object instanceof JSONObject) {
+                        sb.append(toString((JSONObject)object));
+                    } else if (object instanceof JSONArray) {
+                        sb.append(toString((JSONArray)object));
+                    } else {
+                        sb.append(object.toString());
+                    }
+                }
+            } while (i < length);
+]]></codefragment>
+   </duplication>
+   <duplication lines="76" tokens="83">
+      <file begintoken="6477"
+            column="9"
+            endcolumn="6"
+            endline="1668"
+            endtoken="6559"
+            line="1593"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <file begintoken="17031"
+            column="9"
+            endcolumn="6"
+            endline="2544"
+            endtoken="17113"
+            line="2470"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[        return this;
+    }
+    
+    /**
+     * Creates a JSONPointer using an initialization string and tries to 
+     * match it to an item within this JSONArray. For example, given a
+     * JSONArray initialized with this document:
+     * <pre>
+     * [
+     *     {"b":"c"}
+     * ]
+     * </pre>
+     * and this JSONPointer string: 
+     * <pre>
+     * "/0/b"
+     * </pre>
+     * Then this method will return the String "c"
+     * A JSONPointerException may be thrown from code called by this method.
+     *
+     * @param jsonPointer string that can be used to create a JSONPointer
+     * @return the item matched by the JSONPointer, otherwise null
+     */
+    public Object query(String jsonPointer) {
+        return query(new JSONPointer(jsonPointer));
+    }
+    
+    /**
+     * Uses a user initialized JSONPointer  and tries to 
+     * match it to an item within this JSONArray. For example, given a
+     * JSONArray initialized with this document:
+     * <pre>
+     * [
+     *     {"b":"c"}
+     * ]
+     * </pre>
+     * and this JSONPointer: 
+     * <pre>
+     * "/0/b"
+     * </pre>
+     * Then this method will return the String "c"
+     * A JSONPointerException may be thrown from code called by this method.
+     *
+     * @param jsonPointer string that can be used to create a JSONPointer
+     * @return the item matched by the JSONPointer, otherwise null
+     */
+    public Object query(JSONPointer jsonPointer) {
+        return jsonPointer.queryFrom(this);
+    }
+    
+    /**
+     * Queries and returns a value from this object using {@code jsonPointer}, or
+     * returns null if the query fails due to a missing key.
+     * 
+     * @param jsonPointer the string representation of the JSON pointer
+     * @return the queried value or {@code null}
+     * @throws IllegalArgumentException if {@code jsonPointer} has invalid syntax
+     */
+    public Object optQuery(String jsonPointer) {
+    	return optQuery(new JSONPointer(jsonPointer));
+    }
+    
+    /**
+     * Queries and returns a value from this object using {@code jsonPointer}, or
+     * returns null if the query fails due to a missing key.
+     * 
+     * @param jsonPointer The JSON pointer
+     * @return the queried value or {@code null}
+     * @throws IllegalArgumentException if {@code jsonPointer} has invalid syntax
+     */
+    public Object optQuery(JSONPointer jsonPointer) {
+        try {
+            return jsonPointer.queryFrom(this);
+        } catch (JSONPointerException e) {
+            return null;
+        }
+    }
+]]></codefragment>
+   </duplication>
+   <duplication lines="29" tokens="74">
+      <file begintoken="5305"
+            column="28"
+            endcolumn="11"
+            endline="1014"
+            endtoken="5378"
+            line="986"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <file begintoken="13765"
+            column="17"
+            endcolumn="11"
+            endline="1277"
+            endtoken="13838"
+            line="1252"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[            if (JSONObject.NULL.equals(val)) {
+                return defaultValue;
+            }
+            if (clazz.isAssignableFrom(val.getClass())) {
+                // we just checked it!
+                @SuppressWarnings("unchecked")
+                E myE = (E) val;
+                return myE;
+            }
+            return Enum.valueOf(clazz, val.toString());
+        } catch (IllegalArgumentException e) {
+            return defaultValue;
+        } catch (NullPointerException e) {
+            return defaultValue;
+        }
+    }
+
+    /**
+     * Get the optional BigInteger value associated with an index. The
+     * defaultValue is returned if there is no value for the index, or if the
+     * value is not a number and cannot be converted to a number.
+     *
+     * @param index
+     *            The index must be between 0 and length() - 1.
+     * @param defaultValue
+     *            The default value.
+     * @return The value.
+     */
+    public BigInteger optBigInteger(int index, BigInteger defaultValue) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="19" tokens="70">
+      <file begintoken="18282"
+            column="13"
+            endcolumn="19"
+            endline="2897"
+            endtoken="18351"
+            line="2879"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="29194"
+            column="13"
+            endcolumn="19"
+            endline="641"
+            endtoken="29263"
+            line="626"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XML.java"/>
+      <codefragment><![CDATA[            BigInteger bi = new BigInteger(val);
+            if(bi.bitLength() <= 31){
+                return Integer.valueOf(bi.intValue());
+            }
+            if(bi.bitLength() <= 63){
+                return Long.valueOf(bi.longValue());
+            }
+            return bi;
+        }
+        throw new NumberFormatException("val ["+val+"] is not a valid number.");
+    }
+
+    /**
+     * Convenience function. Block items like 00 01 etc. Java number parsers treat these as Octal.
+     * @param val value to convert
+     * @param initial first char of val
+     * @throws exceptions if numbers are formatted incorrectly
+     */
+    private static void checkForInvalidNumberFormat(String val, char initial) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="9" tokens="67">
+      <file begintoken="3837"
+            column="39"
+            endcolumn="41"
+            endline="378"
+            endtoken="3903"
+            line="370"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <file begintoken="12312"
+            column="37"
+            endcolumn="41"
+            endline="774"
+            endtoken="12378"
+            line="766"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[        Object object = this.get(index);
+        if (Boolean.FALSE.equals(object)
+                || (object instanceof String && "false".equalsIgnoreCase((String) object))) {
+            return false;
+        } else if (Boolean.TRUE.equals(object)
+                || (object instanceof String && "true".equalsIgnoreCase((String) object))) {
+            return true;
+        }
+        throw wrongValueFormatException(index, "boolean", object, null);
+]]></codefragment>
+   </duplication>
+   <duplication lines="25" tokens="65">
+      <file begintoken="13864"
+            column="51"
+            endcolumn="11"
+            endline="1316"
+            endtoken="13928"
+            line="1292"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="13954"
+            column="57"
+            endcolumn="11"
+            endline="1361"
+            endtoken="14018"
+            line="1331"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[    public boolean optBoolean(String key, boolean defaultValue) {
+        Object val = this.opt(key);
+        if (NULL.equals(val)) {
+            return defaultValue;
+        }
+        if (val instanceof Boolean){
+            return ((Boolean) val).booleanValue();
+        }
+        try {
+            // we'll use the get anyway because it does string conversion.
+            return this.getBoolean(key);
+        } catch (Exception e) {
+            return defaultValue;
+        }
+    }
+
+    /**
+     * Get an optional boolean object associated with a key. It returns false if there
+     * is no such key, or if the value is not Boolean.TRUE or the String "true".
+     *
+     * @param key
+     *            A key string.
+     * @return The truth.
+     */
+    public Boolean optBooleanObject(String key) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="11" tokens="63">
+      <file begintoken="9623"
+            column="28"
+            endcolumn="10"
+            endline="584"
+            endtoken="9685"
+            line="574"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONML.java"/>
+      <file begintoken="9991"
+            column="31"
+            endcolumn="10"
+            endline="665"
+            endtoken="10053"
+            line="655"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONML.java"/>
+      <codefragment><![CDATA[                XML.noSpace(key);
+                if (value != null) {
+                    sb.append(' ');
+                    sb.append(XML.escape(key));
+                    sb.append('=');
+                    sb.append('"');
+                    sb.append(XML.escape(value.toString()));
+                    sb.append('"');
+                }
+            }
+        } else {
+]]></codefragment>
+   </duplication>
+   <duplication lines="19" tokens="53">
+      <file begintoken="17991"
+            column="15"
+            endcolumn="46"
+            endline="2795"
+            endtoken="18043"
+            line="2777"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="29263"
+            column="13"
+            endcolumn="46"
+            endline="652"
+            endtoken="29315"
+            line="641"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XML.java"/>
+      <codefragment><![CDATA[    protected static boolean isDecimalNotation(final String val) {
+        return val.indexOf('.') > -1 || val.indexOf('e') > -1
+                || val.indexOf('E') > -1 || "-0".equals(val);
+    }
+
+    /**
+     * Try to convert a string into a number, boolean, or null. If the string
+     * can't be converted, return the string.
+     * Warning! stringToValue(String) uses the default max number length. If you want to override it,
+     * use a suitable initialized JSONParserConfiguration and the method: stringToValue(String, JSONParserConfiguration).
+     *
+     * @param str A String. can not be null.
+     * @return A simple JSON value.
+     * @throws NullPointerException
+     *             Thrown if the string is null.
+     */
+    // Changes to this method must be copied to the corresponding method in
+    // the XML class to keep full support for Android
+    public static Object stringToValue(String str) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="7" tokens="49">
+      <file begintoken="32552"
+            column="38"
+            endcolumn="17"
+            endline="238"
+            endtoken="32600"
+            line="232"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XMLTokener.java"/>
+      <file begintoken="32646"
+            column="42"
+            endcolumn="17"
+            endline="256"
+            endtoken="32694"
+            line="250"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XMLTokener.java"/>
+      <codefragment><![CDATA[    private static boolean isValidHex(String s) {
+        if (s == null || s.isEmpty()) {
+            return false;
+        }
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'))) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="55" tokens="47">
+      <file begintoken="6965"
+            column="5"
+            endcolumn="26"
+            endline="1821"
+            endtoken="7011"
+            line="1767"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <file begintoken="18693"
+            column="5"
+            endcolumn="26"
+            endline="3030"
+            endtoken="18739"
+            line="2976"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[    }
+
+    /**
+     * Make a JSON text of this JSONArray. For compactness, no unnecessary
+     * whitespace is added. If it is not possible to produce a syntactically
+     * correct JSON text then null will be returned instead. This could occur if
+     * the array contains an invalid number.
+     * <p><b>
+     * Warning: This method assumes that the data structure is acyclical.
+     * </b>
+     *
+     * @return a printable, displayable, transmittable representation of the
+     *         array.
+     */
+    @Override
+    public String toString() {
+        try {
+            return this.toString(0);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /**
+     * Make a pretty-printed JSON text of this JSONArray.
+     * 
+     * <p>If <pre> {@code indentFactor > 0}</pre> and the {@link JSONArray} has only
+     * one element, then the array will be output on a single line:
+     * <pre>{@code [1]}</pre>
+     * 
+     * <p>If an array has 2 or more elements, then it will be output across
+     * multiple lines: <pre>{@code
+     * [
+     * 1,
+     * "value 2",
+     * 3
+     * ]
+     * }</pre>
+     * <p><b>
+     * Warning: This method assumes that the data structure is acyclical.
+     * </b>
+     * 
+     * @param indentFactor
+     *            The number of spaces to add to each level of indentation.
+     * @return a printable, displayable, transmittable representation of the
+     *         object, beginning with <code>[</code>&nbsp;<small>(left
+     *         bracket)</small> and ending with <code>]</code>
+     *         &nbsp;<small>(right bracket)</small>.
+     * @throws JSONException if a called function fails
+     */
+    @SuppressWarnings("resource")
+    public String toString(int indentFactor) throws JSONException {
+        // each value requires a comma, so multiply the count by 2
+        // We don't want to oversize the initial capacity
+        int initialSize = myArrayList.size() * 2;
+]]></codefragment>
+   </duplication>
+   <duplication lines="20" tokens="47">
+      <file begintoken="24015"
+            column="32"
+            endcolumn="11"
+            endline="465"
+            endtoken="24061"
+            line="446"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONTokener.java"/>
+      <file begintoken="24101"
+            column="44"
+            endcolumn="11"
+            endline="489"
+            endtoken="24147"
+            line="470"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONTokener.java"/>
+      <codefragment><![CDATA[            if (c == delimiter || c == 0 || c == '\n' || c == '\r') {
+                if (c != 0) {
+                    this.back();
+                }
+                return sb.toString().trim();
+            }
+            sb.append(c);
+        }
+    }
+
+
+    /**
+     * Get the text up but not including one of the specified delimiter
+     * characters or the end of line, whichever comes first.
+     * @param delimiters A set of delimiter characters.
+     * @return A string, trimmed.
+     * @throws JSONException Thrown if there is an error while searching
+     *  for the delimiter
+     */
+    public String nextTo(String delimiters) throws JSONException {
+]]></codefragment>
+   </duplication>
+   <duplication lines="5" tokens="45">
+      <file begintoken="18223"
+            column="15"
+            endcolumn="42"
+            endline="2866"
+            endtoken="18267"
+            line="2862"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="28936"
+            column="13"
+            endcolumn="42"
+            endline="582"
+            endtoken="28980"
+            line="578"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XML.java"/>
+      <codefragment><![CDATA[    protected static Number stringToNumber(final String val) throws NumberFormatException {
+        char initial = val.charAt(0);
+        if ((initial >= '0' && initial <= '9') || initial == '-') {
+            // decimal representation
+            if (isDecimalNotation(val)) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="9" tokens="45">
+      <file begintoken="19734"
+            column="76"
+            endcolumn="56"
+            endline="3290"
+            endtoken="19778"
+            line="3282"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="19903"
+            column="37"
+            endcolumn="52"
+            endline="3330"
+            endtoken="19947"
+            line="3323"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[            	final Entry<String,?> entry = this.entrySet().iterator().next();
+                final String key = entry.getKey();
+                writer.write(quote(key));
+                writer.write(':');
+                if (indentFactor > 0) {
+                    writer.write(' ');
+                }
+                // might throw an exception
+                attemptWriteValue(writer, indentFactor, indent, entry, key);
+]]></codefragment>
+   </duplication>
+   <duplication lines="13" tokens="44">
+      <file begintoken="32760"
+            column="9"
+            endcolumn="18"
+            endline="299"
+            endtoken="32803"
+            line="287"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XMLTokener.java"/>
+      <file begintoken="32965"
+            column="9"
+            endcolumn="18"
+            endline="371"
+            endtoken="33008"
+            line="356"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XMLTokener.java"/>
+      <codefragment><![CDATA[        case '>':
+            return XML.GT;
+        case '/':
+            return XML.SLASH;
+        case '=':
+            return XML.EQ;
+        case '!':
+            return XML.BANG;
+        case '?':
+            return XML.QUEST;
+        case '"':
+        case '\'':
+            q = c;
+]]></codefragment>
+   </duplication>
+   <duplication lines="8" tokens="43">
+      <file begintoken="3932"
+            column="45"
+            endcolumn="45"
+            endline="399"
+            endtoken="3974"
+            line="392"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <file begintoken="12535"
+            column="43"
+            endcolumn="45"
+            endline="857"
+            endtoken="12577"
+            line="850"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[        final Object object = this.get(index);
+        if(object instanceof Number) {
+            return ((Number)object).doubleValue();
+        }
+        try {
+            return Double.parseDouble(object.toString());
+        } catch (Exception e) {
+            throw wrongValueFormatException(index, "double", object, e);
+]]></codefragment>
+   </duplication>
+   <duplication lines="8" tokens="43">
+      <file begintoken="4004"
+            column="45"
+            endcolumn="45"
+            endline="421"
+            endtoken="4046"
+            line="414"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <file begintoken="12607"
+            column="43"
+            endcolumn="45"
+            endline="879"
+            endtoken="12649"
+            line="872"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[        final Object object = this.get(index);
+        if(object instanceof Number) {
+            return ((Number)object).floatValue();
+        }
+        try {
+            return Float.parseFloat(object.toString());
+        } catch (Exception e) {
+            throw wrongValueFormatException(index, "float", object, e);
+]]></codefragment>
+   </duplication>
+   <duplication lines="8" tokens="43">
+      <file begintoken="4342"
+            column="45"
+            endcolumn="45"
+            endline="552"
+            endtoken="4384"
+            line="545"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <file begintoken="12742"
+            column="43"
+            endcolumn="45"
+            endline="923"
+            endtoken="12784"
+            line="916"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[        final Object object = this.get(index);
+        if(object instanceof Number) {
+            return ((Number)object).intValue();
+        }
+        try {
+            return Integer.parseInt(object.toString());
+        } catch (Exception e) {
+            throw wrongValueFormatException(index, "int", object, e);
+]]></codefragment>
+   </duplication>
+   <duplication lines="8" tokens="43">
+      <file begintoken="4502"
+            column="45"
+            endcolumn="45"
+            endline="610"
+            endtoken="4544"
+            line="603"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <file begintoken="12902"
+            column="43"
+            endcolumn="45"
+            endline="979"
+            endtoken="12944"
+            line="972"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[        final Object object = this.get(index);
+        if(object instanceof Number) {
+            return ((Number)object).longValue();
+        }
+        try {
+            return Long.parseLong(object.toString());
+        } catch (Exception e) {
+            throw wrongValueFormatException(index, "long", object, e);
+]]></codefragment>
+   </duplication>
+   <duplication lines="6" tokens="40">
+      <file begintoken="3049"
+            column="14"
+            endcolumn="33"
+            endline="117"
+            endtoken="3088"
+            line="112"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <file begintoken="10664"
+            column="15"
+            endcolumn="33"
+            endline="242"
+            endtoken="10703"
+            line="237"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[    JSONArray(JSONTokener x, JSONParserConfiguration jsonParserConfiguration, boolean isInitial) throws JSONException {
+        this();
+        JSONParserConfiguration originalConfiguration = x.getJsonParserConfiguration();
+        x.setJsonParserConfigurationInternal(jsonParserConfiguration);
+        try {
+            if (x.nextClean() != '[') {
+]]></codefragment>
+   </duplication>
+   <duplication lines="6" tokens="37">
+      <file begintoken="16307"
+            column="9"
+            endcolumn="76"
+            endline="2192"
+            endtoken="16343"
+            line="2187"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="16508"
+            column="9"
+            endcolumn="76"
+            endline="2246"
+            endtoken="16544"
+            line="2241"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[        }
+
+        // check directly implemented interfaces for the method being checked
+        for (Class<?> i : c.getInterfaces()) {
+            try {
+                Method im = i.getMethod(m.getName(), m.getParameterTypes());
+]]></codefragment>
+   </duplication>
+   <duplication lines="5" tokens="36">
+      <file begintoken="11850"
+            column="33"
+            endcolumn="26"
+            endline="641"
+            endtoken="11885"
+            line="637"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="11953"
+            column="29"
+            endcolumn="26"
+            endline="673"
+            endtoken="11988"
+            line="669"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[    public JSONObject accumulate(String key, Object value) throws JSONException {
+        testValidity(value);
+        Object object = this.opt(key);
+        if (object == null) {
+            this.put(key,
+]]></codefragment>
+   </duplication>
+   <duplication lines="6" tokens="36">
+      <file begintoken="14400"
+            column="13"
+            endcolumn="10"
+            endline="1501"
+            endtoken="14435"
+            line="1496"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="14571"
+            column="17"
+            endcolumn="14"
+            endline="1541"
+            endtoken="14606"
+            line="1536"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[            if (maxNumberLength != ParserConfiguration.UNDEFINED_MAXIMUM_NUMBER_LENGTH
+                    && (long) bd.precision() - bd.scale() > maxNumberLength) {
+                return defaultValue;
+            }
+            return bd.toBigInteger();
+        }
+]]></codefragment>
+   </duplication>
+   <duplication lines="8" tokens="34">
+      <file begintoken="8378"
+            column="45"
+            endcolumn="50"
+            endline="140"
+            endtoken="8411"
+            line="133"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONML.java"/>
+      <file begintoken="27440"
+            column="22"
+            endcolumn="38"
+            endline="318"
+            endtoken="27473"
+            line="314"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XML.java"/>
+      <codefragment><![CDATA[                    } else if (token == XML.BANG) {
+
+// <!
+
+                        c = x.next();
+                        if (c == '-') {
+                            if (x.next() == '-') {
+                                x.skipPast("-->");
+]]></codefragment>
+   </duplication>
+   <duplication lines="6" tokens="34">
+      <file begintoken="10790"
+            column="13"
+            endcolumn="21"
+            endline="277"
+            endtoken="10823"
+            line="272"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="11069"
+            column="13"
+            endcolumn="21"
+            endline="348"
+            endtoken="11102"
+            line="342"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[            case '}':
+                if (isInitial && jsonParserConfiguration.isStrictMode() && jsonTokener.nextClean() != 0) {
+                    throw jsonTokener.syntaxError("Strict mode error: Unparsed characters found at end of input text");
+                }
+                return true;
+            default:
+]]></codefragment>
+   </duplication>
+   <duplication lines="10" tokens="34">
+      <file begintoken="16351"
+            column="13"
+            endcolumn="19"
+            endline="2203"
+            endtoken="16384"
+            line="2194"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="16566"
+            column="13"
+            endcolumn="19"
+            endline="2261"
+            endtoken="16599"
+            line="2252"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[            } catch (final SecurityException ex) {
+                // ignore this exception
+            } catch (final NoSuchMethodException ex) {
+                // ignore this excpetion
+            }
+        }
+
+        // If the superclass is Object, no annotations will be found any more
+        if (Object.class.equals(c.getSuperclass()))
+            return null;
+]]></codefragment>
+   </duplication>
+   <duplication lines="5" tokens="34">
+      <file begintoken="30100"
+            column="21"
+            endcolumn="43"
+            endline="1048"
+            endtoken="30133"
+            line="1044"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XML.java"/>
+      <file begintoken="30190"
+            column="24"
+            endcolumn="42"
+            endline="1065"
+            endtoken="30223"
+            line="1061"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XML.java"/>
+      <codefragment><![CDATA[                    if (value instanceof JSONArray) {
+                        ja = (JSONArray) value;
+                        int jaLength = ja.length();
+                        // don't use the new iterator API to maintain support for Android
+						for (int i = 0; i < jaLength; i++) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="18" tokens="33">
+      <file begintoken="4903"
+            column="47"
+            endcolumn="11"
+            endline="803"
+            endtoken="4935"
+            line="786"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <file begintoken="4963"
+            column="53"
+            endcolumn="11"
+            endline="835"
+            endtoken="4995"
+            line="818"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <codefragment><![CDATA[    public double optDouble(int index, double defaultValue) {
+        final Number val = this.optNumber(index, null);
+        if (val == null) {
+            return defaultValue;
+        }
+        return val.doubleValue();
+    }
+
+    /**
+     * Get the optional Double object associated with an index. NaN is returned
+     * if there is no value for the index, or if the value is not a number and
+     * cannot be converted to a number.
+     *
+     * @param index
+     *            The index must be between 0 and length() - 1.
+     * @return The object.
+     */
+    public Double optDoubleObject(int index) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="18" tokens="33">
+      <file begintoken="5023"
+            column="44"
+            endcolumn="11"
+            endline="867"
+            endtoken="5055"
+            line="850"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <file begintoken="5083"
+            column="50"
+            endcolumn="11"
+            endline="899"
+            endtoken="5115"
+            line="882"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <codefragment><![CDATA[    public float optFloat(int index, float defaultValue) {
+        final Number val = this.optNumber(index, null);
+        if (val == null) {
+            return defaultValue;
+        }
+        return val.floatValue();
+    }
+
+    /**
+     * Get the optional Float object associated with an index. NaN is returned
+     * if there is no value for the index, or if the value is not a number and
+     * cannot be converted to a number.
+     *
+     * @param index
+     *            The index must be between 0 and length() - 1.
+     * @return The object.
+     */
+    public Float optFloatObject(int index) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="18" tokens="33">
+      <file begintoken="5141"
+            column="38"
+            endcolumn="11"
+            endline="931"
+            endtoken="5173"
+            line="914"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <file begintoken="5199"
+            column="56"
+            endcolumn="11"
+            endline="965"
+            endtoken="5231"
+            line="946"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <codefragment><![CDATA[    public int optInt(int index, int defaultValue) {
+        final Number val = this.optNumber(index, null);
+        if (val == null) {
+            return defaultValue;
+        }
+        return val.intValue();
+    }
+
+    /**
+     * Get the optional Integer object associated with an index. Zero is returned if
+     * there is no value for the index, or if the value is not a number and
+     * cannot be converted to a number.
+     *
+     * @param index
+     *            The index must be between 0 and length() - 1.
+     * @return The object.
+     */
+    public Integer optIntegerObject(int index) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="18" tokens="33">
+      <file begintoken="5595"
+            column="41"
+            endcolumn="11"
+            endline="1156"
+            endtoken="5627"
+            line="1139"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <file begintoken="5653"
+            column="47"
+            endcolumn="11"
+            endline="1189"
+            endtoken="5685"
+            line="1171"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <codefragment><![CDATA[    public long optLong(int index, long defaultValue) {
+        final Number val = this.optNumber(index, null);
+        if (val == null) {
+            return defaultValue;
+        }
+        return val.longValue();
+    }
+
+    /**
+     * Get the optional Long object associated with an index. Zero is returned if
+     * there is no value for the index, or if the value is not a number and
+     * cannot be converted to a number.
+     *
+     * @param index
+     *            The index must be between 0 and length() - 1.
+     * @return The object.
+     */
+    public Long optLongObject(int index) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="18" tokens="33">
+      <file begintoken="14878"
+            column="39"
+            endcolumn="11"
+            endline="1717"
+            endtoken="14910"
+            line="1700"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="14936"
+            column="57"
+            endcolumn="11"
+            endline="1748"
+            endtoken="14968"
+            line="1732"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[    public int optInt(String key, int defaultValue) {
+        final Number val = this.optNumber(key, null);
+        if (val == null) {
+            return defaultValue;
+        }
+        return val.intValue();
+    }
+
+    /**
+     * Get an optional Integer object associated with a key, or zero if there is no
+     * such key or if the value is not a number. If the value is a string, an
+     * attempt will be made to evaluate it as a number.
+     *
+     * @param key
+     *            A key string.
+     * @return An object which is the value.
+     */
+    public Integer optIntegerObject(String key) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="19" tokens="33">
+      <file begintoken="15094"
+            column="42"
+            endcolumn="11"
+            endline="1834"
+            endtoken="15126"
+            line="1816"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="15152"
+            column="48"
+            endcolumn="11"
+            endline="1868"
+            endtoken="15184"
+            line="1849"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[    public long optLong(String key, long defaultValue) {
+        final Number val = this.optNumber(key, null);
+        if (val == null) {
+            return defaultValue;
+        }
+
+        return val.longValue();
+    }
+
+    /**
+     * Get an optional Long object associated with a key, or zero if there is no
+     * such key or if the value is not a number. If the value is a string, an
+     * attempt will be made to evaluate it as a number.
+     *
+     * @param key
+     *            A key string.
+     * @return An object which is the value.
+     */
+    public Long optLongObject(String key) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="4" tokens="33">
+      <file begintoken="28534"
+            column="55"
+            endcolumn="49"
+            endline="505"
+            endtoken="28566"
+            line="502"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XML.java"/>
+      <file begintoken="28611"
+            column="59"
+            endcolumn="49"
+            endline="514"
+            endtoken="28643"
+            line="511"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XML.java"/>
+      <codefragment><![CDATA[                                        context.append(tagName, "");
+                                    } else if (jsonObject.length() == 1
+                                            && jsonObject.opt(config.getcDataTagName()) != null) {
+                                        context.append(tagName, jsonObject.opt(config.getcDataTagName()));
+]]></codefragment>
+   </duplication>
+   <duplication lines="7" tokens="33">
+      <file begintoken="32074"
+            column="24"
+            endcolumn="14"
+            endline="120"
+            endtoken="32106"
+            line="114"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XMLTokener.java"/>
+      <file begintoken="33044"
+            column="21"
+            endcolumn="18"
+            endline="385"
+            endtoken="33076"
+            line="379"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XMLTokener.java"/>
+      <codefragment><![CDATA[                } else return sb.toString();
+            }
+            if (c == '&') {
+                sb.append(nextEntity(c));
+            } else {
+                sb.append(c);
+            }
+]]></codefragment>
+   </duplication>
+   <duplication lines="4" tokens="32">
+      <file begintoken="3916"
+            column="28"
+            endcolumn="37"
+            endline="394"
+            endtoken="3947"
+            line="391"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <file begintoken="3988"
+            column="26"
+            endcolumn="37"
+            endline="416"
+            endtoken="4019"
+            line="413"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <file begintoken="4326"
+            column="22"
+            endcolumn="37"
+            endline="547"
+            endtoken="4357"
+            line="544"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <file begintoken="4486"
+            column="24"
+            endcolumn="37"
+            endline="605"
+            endtoken="4517"
+            line="602"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONArray.java"/>
+      <codefragment><![CDATA[    public double getDouble(int index) throws JSONException {
+        final Object object = this.get(index);
+        if(object instanceof Number) {
+            return ((Number)object).doubleValue();
+]]></codefragment>
+   </duplication>
+   <duplication lines="6" tokens="32">
+      <file begintoken="8487"
+            column="29"
+            endcolumn="52"
+            endline="159"
+            endtoken="8518"
+            line="154"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONML.java"/>
+      <file begintoken="27562"
+            column="13"
+            endcolumn="36"
+            endline="340"
+            endtoken="27593"
+            line="335"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XML.java"/>
+      <codefragment><![CDATA[                            i = 1;
+                            do {
+                                token = x.nextMeta();
+                                if (token == null) {
+                                    throw x.syntaxError("Missing '>' after '<!'.");
+                                } else if (token == XML.LT) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="7" tokens="32">
+      <file begintoken="9833"
+            column="13"
+            endcolumn="6"
+            endline="617"
+            endtoken="9864"
+            line="611"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONML.java"/>
+      <file begintoken="10205"
+            column="13"
+            endcolumn="6"
+            endline="696"
+            endtoken="10236"
+            line="690"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONML.java"/>
+      <codefragment><![CDATA[            sb.append('<');
+            sb.append('/');
+            sb.append(tagName);
+            sb.append('>');
+        }
+        return sb.toString();
+    }
+]]></codefragment>
+   </duplication>
+   <duplication lines="4" tokens="32">
+      <file begintoken="12519"
+            column="28"
+            endcolumn="37"
+            endline="852"
+            endtoken="12550"
+            line="849"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="12591"
+            column="26"
+            endcolumn="37"
+            endline="874"
+            endtoken="12622"
+            line="871"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="12726"
+            column="22"
+            endcolumn="37"
+            endline="918"
+            endtoken="12757"
+            line="915"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="12886"
+            column="24"
+            endcolumn="37"
+            endline="974"
+            endtoken="12917"
+            line="971"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[    public double getDouble(String key) throws JSONException {
+        final Object object = this.get(key);
+        if(object instanceof Number) {
+            return ((Number)object).doubleValue();
+]]></codefragment>
+   </duplication>
+   <duplication lines="18" tokens="30">
+      <file begintoken="14652"
+            column="48"
+            endcolumn="11"
+            endline="1589"
+            endtoken="14681"
+            line="1572"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="14709"
+            column="54"
+            endcolumn="11"
+            endline="1621"
+            endtoken="14738"
+            line="1604"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[    public double optDouble(String key, double defaultValue) {
+        Number val = this.optNumber(key);
+        if (val == null) {
+            return defaultValue;
+        }
+        return val.doubleValue();
+    }
+
+    /**
+     * Get an optional Double object associated with a key, or NaN if there is no such
+     * key or if its value is not a number. If the value is a string, an attempt
+     * will be made to evaluate it as a number.
+     *
+     * @param key
+     *            A string which is the key.
+     * @return An object which is the value.
+     */
+    public Double optDoubleObject(String key) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="18" tokens="30">
+      <file begintoken="14766"
+            column="45"
+            endcolumn="11"
+            endline="1653"
+            endtoken="14795"
+            line="1636"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <file begintoken="14823"
+            column="51"
+            endcolumn="11"
+            endline="1685"
+            endtoken="14852"
+            line="1668"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/JSONObject.java"/>
+      <codefragment><![CDATA[    public float optFloat(String key, float defaultValue) {
+        Number val = this.optNumber(key);
+        if (val == null) {
+            return defaultValue;
+        }
+        return val.floatValue();
+    }
+
+    /**
+     * Get the optional Float object associated with an index. NaN is returned
+     * if there is no value for the index, or if the value is not a number and
+     * cannot be converted to a number.
+     *
+     * @param key
+     *            A key string.
+     * @return The object.
+     */
+    public Float optFloatObject(String key) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="4" tokens="30">
+      <file begintoken="30203"
+            column="21"
+            endcolumn="47"
+            endline="1066"
+            endtoken="30232"
+            line="1063"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XML.java"/>
+      <file begintoken="30573"
+            column="13"
+            endcolumn="39"
+            endline="1131"
+            endtoken="30602"
+            line="1128"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XML.java"/>
+      <codefragment><![CDATA[                    int jaLength = ja.length();
+                    // don't use the new iterator API to maintain support for Android
+					for (int i = 0; i < jaLength; i++) {
+                        Object val = ja.opt(i);
+]]></codefragment>
+   </duplication>
+   <duplication lines="7" tokens="30">
+      <file begintoken="32804"
+            column="13"
+            endcolumn="27"
+            endline="306"
+            endtoken="32833"
+            line="300"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XMLTokener.java"/>
+      <file begintoken="33015"
+            column="13"
+            endcolumn="27"
+            endline="379"
+            endtoken="33044"
+            line="373"
+            path="/tmp/scratchpad/jsonjava/src/main/java/org/json/XMLTokener.java"/>
+      <codefragment><![CDATA[            for (;;) {
+                c = next();
+                if (c == 0) {
+                    throw syntaxError("Unterminated string");
+                }
+                if (c == q) {
+                    return Boolean.TRUE;
+]]></codefragment>
+   </duplication>
+</pmd-cpd>

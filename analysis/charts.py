@@ -54,3 +54,21 @@ plt.title("Average OO metrics per class")
 plt.tight_layout()
 plt.savefig(os.path.join(OUT,"oo_avg.png")); plt.close()
 print("charts done")
+# Chart 5: OO metrics comparison across versions
+import numpy as np
+versions=["2024-12-24","2025-12-24","2026-12-13"]
+cbo=[59.46,74.45,78.1]
+rfc=[76.38,91.40,92.43]
+lcom=[90.81,152.60,163.17]
+x=np.arange(len(versions))
+w=0.25
+plt.figure(figsize=(7,4))
+plt.bar(x-w,cbo,w,label="CBO")
+plt.bar(x,rfc,w,label="RFC")
+plt.bar(x+w,lcom,w,label="LCOM")
+plt.xticks(x,versions)
+plt.title("OO metrics comparison across versions")
+plt.legend()
+plt.tight_layout()
+plt.savefig(os.path.join(OUT,"comparison_oo.png")); plt.close()
+print("chart 5 done")

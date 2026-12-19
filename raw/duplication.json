@@ -1,8 +1,9 @@
 {
-  "exact_line_duplication_percent": 50.95,
-  "duplicated_extra_lines": 2762,
-  "total_code_lines": 5421,
-  "distinct_repeated_lines": 547,
-  "method": "exact stripped non-comment code lines repeated across files",
-  "note": "Block-level duplication not measured (PMD CPD/SonarQube unavailable)."
+  "method": "PMD CPD (block-level), minimum 30 tokens",
+  "duplication_blocks": 46,
+  "duplicated_extra_lines": 681,
+  "total_main_code_lines": 5397,
+  "block_level_duplication_percent": 12.62,
+  "exact_line_duplication_percent_legacy": 50.95,
+  "note": "PMD CPD found 46 duplicated blocks (681 extra lines) = 12.62% block-level duplication. Exact-line 50.95% is retained only as a legacy upper bound."
 }
