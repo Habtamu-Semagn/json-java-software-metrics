@@ -1,0 +1,214 @@
+{
+  "files": [
+    {
+      "file": "XMLXsiTypeConverter.java",
+      "loc": 51,
+      "ccn": 0,
+      "volume": 2098.9,
+      "MI": 67.53,
+      "MI_scaled": 39.49
+    },
+    {
+      "file": "XMLTokener.java",
+      "loc": 439,
+      "ccn": 309,
+      "volume": 19248.2,
+      "MI": -49.94,
+      "MI_scaled": 0
+    },
+    {
+      "file": "XMLParserConfiguration.java",
+      "loc": 399,
+      "ccn": 131,
+      "volume": 15728.6,
+      "MI": -6.4,
+      "MI_scaled": 0
+    },
+    {
+      "file": "XML.java",
+      "loc": 1060,
+      "ccn": 634,
+      "volume": 6579.7,
+      "MI": -133.39,
+      "MI_scaled": 0
+    },
+    {
+      "file": "StringBuilderWriter.java",
+      "loc": 78,
+      "ccn": 47,
+      "volume": 3054.5,
+      "MI": 47.88,
+      "MI_scaled": 28.0
+    },
+    {
+      "file": "Property.java",
+      "loc": 53,
+      "ccn": 25,
+      "volume": 2105.8,
+      "MI": 61.14,
+      "MI_scaled": 35.75
+    },
+    {
+      "file": "ParserConfiguration.java",
+      "loc": 152,
+      "ccn": 131,
+      "volume": 7844.8,
+      "MI": 12.85,
+      "MI_scaled": 7.52
+    },
+    {
+      "file": "JSONWriter.java",
+      "loc": 353,
+      "ccn": 173,
+      "volume": 16176.2,
+      "MI": -14.22,
+      "MI_scaled": 0
+    },
+    {
+      "file": "JSONTokener.java",
+      "loc": 588,
+      "ccn": 363,
+      "volume": 19691.4,
+      "MI": -67.21,
+      "MI_scaled": 0
+    },
+    {
+      "file": "JSONStringer.java",
+      "loc": 55,
+      "ccn": 6,
+      "volume": 3669.9,
+      "MI": 62.02,
+      "MI_scaled": 36.27
+    },
+    {
+      "file": "JSONString.java",
+      "loc": 21,
+      "ccn": 0,
+      "volume": 1131.3,
+      "MI": 85.12,
+      "MI_scaled": 49.78
+    },
+    {
+      "file": "JSONPropertyName.java",
+      "loc": 24,
+      "ccn": 0,
+      "volume": 1058.5,
+      "MI": 83.3,
+      "MI_scaled": 48.71
+    },
+    {
+      "file": "JSONPropertyIgnore.java",
+      "loc": 19,
+      "ccn": 0,
+      "volume": 822.0,
+      "MI": 88.4,
+      "MI_scaled": 51.7
+    },
+    {
+      "file": "JSONPointerException.java",
+      "loc": 31,
+      "ccn": 6,
+      "volume": 1015.5,
+      "MI": 77.99,
+      "MI_scaled": 45.61
+    },
+    {
+      "file": "JSONPointer.java",
+      "loc": 255,
+      "ccn": 120,
+      "volume": 6387.3,
+      "MI": 8.07,
+      "MI_scaled": 4.72
+    },
+    {
+      "file": "JSONParserConfiguration.java",
+      "loc": 171,
+      "ccn": 55,
+      "volume": 5936.1,
+      "MI": 29.87,
+      "MI_scaled": 17.47
+    },
+    {
+      "file": "JSONObject.java",
+      "loc": 3334,
+      "ccn": 1602,
+      "volume": 140623.3,
+      "MI": -390.51,
+      "MI_scaled": 0
+    },
+    {
+      "file": "JSONMLParserConfiguration.java",
+      "loc": 56,
+      "ccn": 19,
+      "volume": 2077.0,
+      "MI": 61.7,
+      "MI_scaled": 36.08
+    },
+    {
+      "file": "JSONML.java",
+      "loc": 600,
+      "ccn": 351,
+      "volume": 38747.0,
+      "MI": -68.3,
+      "MI_scaled": 0
+    },
+    {
+      "file": "JSONException.java",
+      "loc": 43,
+      "ccn": 9,
+      "volume": 1201.4,
+      "MI": 71.12,
+      "MI_scaled": 41.59
+    },
+    {
+      "file": "JSONArray.java",
+      "loc": 1967,
+      "ccn": 763,
+      "volume": 16303.5,
+      "MI": -177.79,
+      "MI_scaled": 0
+    },
+    {
+      "file": "HTTPTokener.java",
+      "loc": 52,
+      "ccn": 31,
+      "volume": 1517.3,
+      "MI": 61.77,
+      "MI_scaled": 36.12
+    },
+    {
+      "file": "HTTP.java",
+      "loc": 128,
+      "ccn": 59,
+      "volume": 7353.6,
+      "MI": 32.53,
+      "MI_scaled": 19.02
+    },
+    {
+      "file": "CookieList.java",
+      "loc": 68,
+      "ccn": 30,
+      "volume": 3339.8,
+      "MI": 53.55,
+      "MI_scaled": 31.32
+    },
+    {
+      "file": "Cookie.java",
+      "loc": 184,
+      "ccn": 114,
+      "volume": 4754.1,
+      "MI": 16.27,
+      "MI_scaled": 9.52
+    },
+    {
+      "file": "CDL.java",
+      "loc": 409,
+      "ccn": 200,
+      "volume": 4887.8,
+      "MI": -16.59,
+      "MI_scaled": 0
+    }
+  ],
+  "avg_MI_raw": -0.12,
+  "avg_MI_scaled": 20.72
+}

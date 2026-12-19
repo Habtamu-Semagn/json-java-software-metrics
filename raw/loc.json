@@ -1,0 +1,23 @@
+{
+  "main": {
+    "files": 26,
+    "total": 11786,
+    "code": 5397,
+    "comment": 5528,
+    "blank": 861
+  },
+  "test": {
+    "files": 60,
+    "total": 16516,
+    "code": 11608,
+    "comment": 3164,
+    "blank": 1744
+  },
+  "all_java": {
+    "files": 86,
+    "total": 28302,
+    "code": 17005,
+    "comment": 8692,
+    "blank": 2605
+  }
+}
